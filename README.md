@@ -6,6 +6,6 @@ to put it simply, its a website to test what your ethics on abortion is. if you 
 wether you believe its right, immoral, mandatory or something else.
 
 > this is an example
-<img src="example.png" alt="example.png">
+<img src="example.png" alt="screenshot" width="400" />
 
 take the test and find out where you are
