@@ -1,1 +1,11 @@
 # abortionism-compass
+> this website is supposed to be non-biased. so it does not say wether 1 side is better or worse.
+
+# what is abortionism-compass?
+to put it simply, its a website to test what your ethics on abortion is. if you couldnt tell aready.
+wether you believe its right, immoral, mandatory or something else.
+
+> this is an example
+<img src="example.png" alt="example.png">
+
+take the test and find out where you are
