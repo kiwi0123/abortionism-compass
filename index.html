@@ -1,0 +1,96 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Abortion ethics compass</title>
+<meta name="claude:search" content="A political compass for the ethics of abortion with four quadrants: pro-choice, evictionist, pro-life and pro-abortion. Answer twelve statements to be plotted, or tap the chart to explore positions.">
+<style>
+/* layout: compass beside explanation, quiz below; one column on phones */
+:root{--bg:#f4f5f8;--fg:#1b1e2b;--mute:#5a6072;--card:#fff;--line:#c9cdd9;--pc:#cfe8d4;--ev:#d3e0fa;--pl:#f8dcc4;--pa:#ead3f0;--acc:#3b3f8f;--on:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141c;--fg:#e8e9f0;--mute:#a2a7ba;--card:#1b1e29;--line:#3a3f52;--pc:#1f4030;--ev:#23345c;--pl:#553620;--pa:#44284f;--acc:#aeb3ff;--on:#12141c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12141c;--fg:#e8e9f0;--mute:#a2a7ba;--card:#1b1e29;--line:#3a3f52;--pc:#1f4030;--ev:#23345c;--pl:#553620;--pa:#44284f;--acc:#aeb3ff;--on:#12141c;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 Inter,system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding-block:28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:"Space Grotesk",system-ui,sans-serif;text-wrap:balance;line-height:1.15;margin:0 0 8px}
+p{margin:0 0 12px;max-width:65ch}
+.top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px;margin-block:20px 36px;align-items:start}
+.ax{font-size:13px;color:var(--mute);text-align:center;margin:6px 0}
+.map{position:relative;aspect-ratio:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;border:2px solid var(--fg);cursor:crosshair}
+.map button{border:1px solid var(--line);color:var(--fg);font:600 17px "Space Grotesk",system-ui,sans-serif;cursor:pointer}
+.map button[aria-pressed="true"]{box-shadow:inset 0 0 0 3px var(--fg)}
+#dot{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:var(--fg);border:3px solid var(--card);pointer-events:none}
+.card{background:var(--card);border:1px solid var(--line);padding:16px;min-width:0}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:14px 0}
+legend{float:left;width:100%;margin-bottom:8px}
+.opts{clear:both;display:flex;flex-wrap:wrap;gap:6px}
+.opts label{cursor:pointer}
+.opts input{position:absolute;opacity:0}
+.opts span{display:block;border:1px solid var(--line);padding:5px 10px;font-size:14px}
+.opts input:checked+span{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.opts input:focus-visible+span,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.act{font:600 15px inherit;font-family:inherit;padding:10px 18px;border:1px solid var(--acc);background:var(--acc);color:var(--on);cursor:pointer;margin-right:8px}
+.act.alt{background:transparent;color:var(--acc)}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600&display=swap">
+<main>
+<h1>Abortion ethics compass</h1>
+<p>Two questions place a position: who settles whether a pregnancy continues, and how strong the fetus's claim to life is.</p>
+<div class="top">
+<div>
+<div class="ax">▲ The woman decides</div>
+<div class="map" id="map">
+<button data-q="pc" style="background:var(--pc)">Pro-choice</button>
+<button data-q="ev" style="background:var(--ev)">Evictionist</button>
+<button data-q="pa" style="background:var(--pa)">Pro-abortion</button>
+<button data-q="pl" style="background:var(--pl)">Pro-life</button>
+<div id="dot" hidden></div>
+</div>
+<div class="ax">▼ A duty decides</div>
+<div class="ax">◀ Weaker claim to life · Stronger claim to life ▶</div>
+<p class="ax">Below the middle line, left means a duty to end the pregnancy and right means a duty to continue it. Lower means a stricter duty.</p>
+</div>
+<div class="card" aria-live="polite"><h2 id="name"></h2><p id="desc"></p><p id="range" style="color:var(--mute);margin:0"></p></div>
+</div>
+<h2>Find your position</h2>
+<p>Answer all twelve statements.</p>
+<form id="quiz"></form>
+</main>
+<script>
+const Q={
+pc:["Pro-choice","The woman may continue or end the pregnancy. The fetus has little or no claim that overrides her decision, at least for much of pregnancy.","Ranges from limits after viability or sentience to permission at any stage."],
+ev:["Evictionist","The woman may remove the fetus from her body, but may not kill it. Where it can survive outside the womb, it should be kept alive. Walter Block is the best-known defender.","Views differ on what is owed to a fetus that cannot yet survive outside the womb. Block holds that eviction is still permitted."],
+pl:["Pro-life","The fetus has a strong claim to life, so there is a duty to continue the pregnancy.","Ranges from allowing exceptions (threat to the woman's life, rape) to allowing none."],
+pa:["Pro-abortion","In some or all cases there is an obligation to end the pregnancy.","A spectrum from conditional (\"you must abort if you are too poor to raise a child\") to unconditional (\"you must abort no matter what\"), as in some antinatalist views."]};
+// [text, kind, weight]  s = fetal claim (sign), c = duty to continue, a = duty to end
+const S=[
+["A fetus has the same right to life as a newborn.","s",1],
+["A fetus that cannot yet feel anything cannot be wronged.","s",-1],
+["If a fetus could survive outside the womb at no extra risk to the woman, killing it would be wrong.","s",1],
+["Ending a fetus's life is morally like any other medical procedure.","s",-1],
+["A woman should continue a healthy pregnancy even if she does not want to.","c",.6],
+["Ending a healthy pregnancy should be forbidden, even in the first weeks.","c",.75],
+["Even a woman pregnant through rape is obliged to carry to term.","c",1],
+["A woman may have the fetus removed from her body at any stage.","f",1],
+["Someone too poor to raise a child is obliged to end the pregnancy.","a",.45],
+["If the child would face severe suffering, continuing the pregnancy is wrong.","a",.6],
+["If parents cannot give a child a decent life and no one else will, they must abort.","a",.7],
+["Being born is always a harm, so every pregnancy should be ended.","a",1]];
+const A=[["Strongly disagree",-2],["Disagree",-1],["Unsure",0],["Agree",1],["Strongly agree",2]];
+const $=id=>document.getElementById(id),dot=$("dot"),form=$("quiz");
+function show(q){const[n,d,r]=Q[q];$("name").textContent=n;$("desc").textContent=d;$("range").textContent=r;
+document.querySelectorAll("[data-q]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.q===q))}
+const quad=(x,y)=>y>=0?(x<0?"pc":"ev"):(x<0?"pa":"pl");
+function place(x,y){dot.hidden=false;dot.style.left=(50+x*46)+"%";dot.style.top=(50-y*46)+"%"}
+document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>show(b.dataset.q));
+form.innerHTML=S.map((s,i)=>`<fieldset><legend>${s[0]}</legend><div class="opts">${A.map(a=>`<label><input type="radio" id="q${i}_${a[1]+2}" name="q${i}" value="${a[1]}" required><span>${a[0]}</span></label>`).join("")}</div></fieldset>`).join("")+'<button class="act">Plot my position</button><button class="act alt" type="reset">Clear answers</button>';
+form.onsubmit=e=>{e.preventDefault();
+let s=0,c=0,a=0,free=0,nd=0;
+S.forEach(([,k,w],i)=>{const v=+form["q"+i].value/2;
+if(k==="s")s+=v*w/4;else if(k==="f")free+=v;else{if(k==="c")c=Math.max(c,v*w);else a=Math.max(a,v*w);free-=v}nd++});
+const m=Math.max(a,c);let x=s,y;
+if(m>0){y=-m;const side=c>=a?1:-1;x=side*(.15+.85*Math.max(0,side*s))}
+else y=Math.min(1,Math.max(.08,free/7));
+if(x===0)x=-.02;
+place(x,y);show(quad(x,y));$("map").scrollIntoView({behavior:"smooth",block:"center"})};
+form.onreset=()=>{dot.hidden=true};
+show("pc");
+</script>
+
+</body></html>
