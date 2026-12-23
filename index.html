@@ -1,8 +1,17 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <meta name="google-site-verification" content="Eomywe2rmf-KLFJ-6O31HKCv0qCO--JLEwdy96q_DZ8" />
+<title>Abortion Compass: Test Your Views on Abortion Ethics</title>
+<meta name="description" content="Free abortion compass quiz. Answer 12 statements to see where you stand: pro-choice, evictionist, pro-life or pro-abortion.">
+<link rel="canonical" href="https://kiwi0123.github.io/abortionism-compass/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Abortion Compass: Test Your Views on Abortion Ethics">
+<meta property="og:description" content="Free abortion compass quiz. Answer 12 statements to see where you stand: pro-choice, evictionist, pro-life or pro-abortion.">
+<meta property="og:url" content="https://kiwi0123.github.io/abortionism-compass/">
+<meta property="og:image" content="https://kiwi0123.github.io/abortionism-compass/example.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-<title>Abortionism compass</title>
+
 <meta name="claude:search" content="A political compass for the ethics of abortion with four quadrants: pro-choice, evictionist, pro-life and pro-abortion. Answer twelve statements to be plotted, or tap a quadrant to read about it. Available in 23 languages including Chinese, Hindi, Spanish, Arabic and Bengali.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -39,8 +48,8 @@ legend{float:left;width:100%;margin-bottom:8px}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600&display=swap">
 <main>
-<header><h1 id="h"></h1><select id="lang" aria-label="Language"></select></header>
-<p id="intro"></p>
+<header><h1 id="h">Abortion ethics compass</h1><select id="lang" aria-label="Language"></select></header>
+<p id="intro">Two questions place a position: who decides whether a pregnancy continues, and how strong the fetus's claim to life is.</p>
 <div class="top">
 <div>
 <div class="ax" id="up"></div>
@@ -58,6 +67,14 @@ legend{float:left;width:100%;margin-bottom:8px}
 </div>
 <h2 id="find"></h2>
 <form id="quiz"></form>
+<section id="about" style="margin-top:36px">
+<h2>About the abortion compass</h2>
+<p>The abortion compass is a free quiz about the ethics of abortion. You answer 12 statements and are placed in one of four positions: pro-choice, evictionist, pro-life or pro-abortion.</p>
+<h2>What is evictionism?</h2>
+<p>Evictionism holds that a woman may remove a fetus from her body, but may not deliberately kill it.</p>
+<h2>Does the test take a side?</h2>
+<p>No. It does not say that any position is better or worse than another.</p>
+</section>
 </main>
 <script>
 const L={
@@ -186,7 +203,7 @@ sel.innerHTML=Object.keys(L).map(k=>`<option value="${k}">${L[k].n}</option>`).j
 form.innerHTML=S.map((_,i)=>`<fieldset><legend id="l${i}"></legend><div class="opts">${[0,1,2,3,4].map(j=>`<label><input type="radio" id="q${i}_${j}" name="q${i}" value="${j-2}" required><span id="a${i}_${j}"></span></label>`).join("")}</div></fieldset>`).join("")+'<button class="act" id="bp"></button><button class="act alt" type="reset" id="bc"></button>';
 function show(q){cur=q;const t=L[lang],i=ORDER.indexOf(q);$("name").textContent=t.q[i];$("desc").textContent=t.d[i];
 document.querySelectorAll("[data-q]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.q===q))}
-function apply(code){lang=code;const t=L[code],r=document.documentElement;r.lang=code;r.dir=RTL.has(code)?"rtl":"ltr";sel.value=code;
+function apply(code){lang=code;$("about").hidden=code!=="en";const t=L[code],r=document.documentElement;r.lang=code;r.dir=RTL.has(code)?"rtl":"ltr";sel.value=code;
 $("h").textContent=t.h;$("intro").textContent=t.i;$("up").textContent="▲ "+t.up;$("dn").textContent="▼ "+t.dn;$("wl").textContent="◀ "+t.wl;$("wr").textContent=t.wr+" ▶";
 $("find").textContent=t.f;$("bp").textContent=t.p;$("bc").textContent=t.c;
 document.querySelectorAll("[data-q]").forEach(b=>b.textContent=t.q[ORDER.indexOf(b.dataset.q)]);
