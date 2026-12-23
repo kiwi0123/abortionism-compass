@@ -9,3 +9,5 @@ wether you believe its right, immoral, mandatory or something else.
 <img src="example.png" alt="screenshot" width="400" />
 
 take the test and find out where you are
+
+> before yall get at me, i did use claude, but most of it was me. claude only did the languages and whatever i needed to add for my page to appear on google search results
